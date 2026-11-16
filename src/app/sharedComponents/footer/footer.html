@@ -1,0 +1,75 @@
+<footer class="footer-custom">
+  <div class="container-fluid px-4 px-lg-5">
+    <!-- Partie haute -->
+    <div class="row footer-top">
+      <!-- Logo + description + réseaux sociaux -->
+      <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
+        <a routerLink="/" class="footer-brand">✦ MonSite</a>
+        <p class="footer-desc">
+          Créez des expériences web modernes et performantes.
+          Simple, rapide et élégant — pour tous vos projets.
+        </p>
+
+        <div class="social-links">
+          <a
+            *ngFor="let social of socials"
+            [href]="social.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-link"
+            [attr.aria-label]="social.name"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path [attr.d]="social.icon" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Colonnes de liens -->
+      <div
+        class="col-lg-2 col-md-3 col-6 mb-4 mb-md-0"
+        *ngFor="let column of linkColumns"
+      >
+        <h5 class="footer-title">{{ column.title }}</h5>
+        <ul class="footer-links">
+          <li *ngFor="let link of column.links">
+            <a [routerLink]="link.path">{{ link.label }}</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="col-lg-2 col-md-6">
+        <h5 class="footer-title">Newsletter</h5>
+        <p class="footer-desc small">
+          Recevez nos actualités directement dans votre boîte mail.
+        </p>
+        <form class="newsletter-form" (submit)="onNewsletterSubmit($event)">
+          <input
+            type="email"
+            class="form-control newsletter-input"
+            placeholder="Votre email"
+            required
+          />
+          <button type="submit" class="btn newsletter-btn" aria-label="S'inscrire">
+            →
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Séparateur -->
+    <div class="footer-divider"></div>
+
+    <!-- Partie basse -->
+    <div class="footer-bottom">
+      <p class="mb-0">© {{ currentYear }} MonSite. Tous droits réservés.</p>
+      <ul class="footer-legal">
+        <li><a routerLink="/privacy">Confidentialité</a></li>
+        <li><a routerLink="/terms">Conditions</a></li>
+        <li><a routerLink="/cookies">Cookies</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

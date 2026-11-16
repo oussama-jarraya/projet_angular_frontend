@@ -1,0 +1,59 @@
+<section class="list-conf-section">
+  <div class="container py-5">
+    <!-- En-tête de section -->
+    <div class="section-header text-center mb-5">
+      <h1 class="section-title">Conférences à venir</h1>
+      <p class="section-subtitle">
+        Découvrez les événements tech à ne pas manquer cette année
+      </p>
+    </div>
+
+    <!-- Grille de cartes -->
+    <div class="row g-4">
+      <div class="col-12 col-md-6 col-lg-4" *ngFor="let conf of conferences">
+        <div class="conf-card">
+          <!-- Image avec overlay -->
+          <div class="conf-image-wrapper">
+            <img [src]="conf.picture" [alt]="conf.title" class="conf-image" />
+
+            <!-- Badge places disponibles -->
+            <span
+              class="conf-badge"
+              [class.badge-available]="conf.available_places > 10"
+              [class.badge-low]="conf.available_places > 0 && conf.available_places <= 10"
+              [class.badge-full]="conf.available_places === 0"
+            >
+              <ng-container *ngIf="conf.available_places > 0">
+                {{ conf.available_places }} places
+              </ng-container>
+              <ng-container *ngIf="conf.available_places === 0">
+                Complet
+              </ng-container>
+            </span>
+          </div>
+
+          <!-- Contenu -->
+          <div class="conf-body">
+            <h3 class="conf-title">{{ conf.title }}</h3>
+
+            <div class="conf-info">
+              <span class="conf-info-item">
+                📅 {{ conf.date }}
+              </span>
+              <span class="conf-info-item">
+                📍 {{ conf.address }}
+              </span>
+            </div>
+
+            <button
+              class="conf-btn"
+              [disabled]="conf.available_places === 0"
+            >
+              {{ conf.available_places === 0 ? 'Complet' : "S'inscrire" }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

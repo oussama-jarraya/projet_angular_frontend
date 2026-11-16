@@ -1,0 +1,159 @@
+/* ====== Section ====== */
+.list-conf-section {
+  background: #f8f9fc;
+  min-height: 100vh;
+}
+
+/* ====== En-tête ====== */
+.section-header {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1e3c72;
+  margin-bottom: 0.75rem;
+  background: linear-gradient(135deg, #1e3c72, #6a11cb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-subtitle {
+  font-size: 1.05rem;
+  color: #666;
+}
+
+/* ====== Carte conférence ====== */
+.conf-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.conf-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(30, 60, 114, 0.18);
+}
+
+/* ====== Image ====== */
+.conf-image-wrapper {
+  position: relative;
+  overflow: hidden;
+  height: 200px;
+}
+
+.conf-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.conf-card:hover .conf-image {
+  transform: scale(1.08);
+}
+
+/* ====== Badge places ====== */
+.conf-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 0.35rem 0.85rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.badge-available {
+  background: rgba(34, 197, 94, 0.9);
+}
+
+.badge-low {
+  background: rgba(251, 146, 60, 0.95);
+}
+
+.badge-full {
+  background: rgba(239, 68, 68, 0.95);
+}
+
+/* ====== Contenu ====== */
+.conf-body {
+  padding: 1.25rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  flex: 1;
+}
+
+.conf-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1e3c72;
+  margin: 0;
+  line-height: 1.35;
+}
+
+/* ====== Infos (date + adresse) ====== */
+.conf-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.conf-info-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ====== Bouton ====== */
+.conf-btn {
+  margin-top: auto;
+  background: linear-gradient(135deg, #1e3c72, #6a11cb);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  padding: 0.65rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(30, 60, 114, 0.3);
+}
+
+.conf-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ffd369, #ff9a3c);
+  color: #1e3c72;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(255, 154, 60, 0.4);
+}
+
+.conf-btn:disabled {
+  background: #ccc;
+  color: #777;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 767.98px) {
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .conf-image-wrapper {
+    height: 180px;
+  }
+}
