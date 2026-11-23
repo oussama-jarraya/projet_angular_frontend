@@ -1,3 +1,4 @@
+
 import { Component, signal } from '@angular/core';
 import { Header } from './sharedComponents/header/header';
 import { Footer } from './sharedComponents/footer/footer';
@@ -6,7 +7,7 @@ import { ListConf } from './pages/list-conf/list-conf';
 
 @Component({
   selector: 'app-root',
-  imports: [Header, Footer, Home, ListConf], // On importe les deux
+  imports: [Header, Footer, Home, ListConf],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

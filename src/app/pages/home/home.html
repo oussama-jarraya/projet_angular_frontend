@@ -1,7 +1,44 @@
-<h1>{{title}}</h1>
-<button class ="btn btn-sm btn-primary"
-(click)="change()" [disabled]="state">
-  change
-</button>
 
+<input
+  type="text"
+  name="search"
+  class="form-control"
+  placeholder="Search by title"
+  [(ngModel)]="searchTitle">
+
+<h1>{{ searchTitle }}</h1>
+
+<h2>Liste des conférences</h2>
+
+<table class="table table-bordered table-striped">
+  <thead>
+  <tr>
+    <th>Title</th>
+    <th>Date</th>
+    <th>Available places</th>
+    <th>Participate</th>
+  </tr>
+  </thead>
+
+  <tbody>
+    @for (conf of list; track conf.title) {
+      @if(!searchTitle || conf.title.toLowerCase().includes(searchTitle.toLowerCase())) {
+        <tr>
+          <td>{{ conf.title | uppercase }}</td>
+          <td>{{ conf.date }}</td>
+          <td>{{ conf.nbrMax - conf.nbrReservation }}</td>
+          <td>
+            <button
+              class="btn btn-sm btn-success"
+              [disabled]="conf.nbrReservation >= conf.nbrMax"
+              (click)="participate(conf)">
+              Participate
+            </button>
+          </td>
+        </tr>
+      }
+    }
+  </tbody>
+
+</table>
 
