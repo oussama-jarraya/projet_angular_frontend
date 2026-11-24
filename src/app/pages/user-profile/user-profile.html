@@ -1,0 +1,41 @@
+<div class="profile-card">
+
+  <!-- Bannière de fond -->
+  <div class="profile-banner"></div>
+
+  <!-- Avatar avec badge de statut -->
+  <div class="profile-avatar-wrapper">
+    <img [src]="user.picture" [alt]="user.name" class="profile-avatar">
+    <span class="status-badge" title="En ligne"></span>
+  </div>
+
+  <!-- Informations principales -->
+  <div class="profile-info">
+    <h2 class="profile-name">{{ user.name }}</h2>
+    <p class="profile-email">✉️ {{ user.email }}</p>
+  </div>
+
+  <!-- Détails (Âge, Profession) -->
+  <div class="profile-details">
+    <div class="detail-item">
+      <span class="detail-icon">🎂</span>
+      <div class="detail-text">
+        <span class="detail-label">Âge</span>
+        <span class="detail-value">{{ user.age }} ans</span>
+      </div>
+    </div>
+    <div class="detail-item">
+      <span class="detail-icon">💼</span>
+      <div class="detail-text">
+        <span class="detail-label">Profession</span>
+        <span class="detail-value">{{ user.profession }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bouton d'action -->
+  <button class="btn-edit-profile">
+    ✏️ Modifier le profil
+  </button>
+
+</div>

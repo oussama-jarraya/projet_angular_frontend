@@ -1,0 +1,52 @@
+<div class="notif-container">
+
+  <!-- En-tête -->
+  <div class="notif-header">
+    <h2 class="notif-title">Notifications</h2>
+    <span class="notif-badge" *ngIf="notifications.length > 0">
+      {{ notifications.length }}
+    </span>
+  </div>
+
+  <!-- Liste des notifications -->
+  <ul class="notif-list">
+    @for (notif of notifications; track notif.id) {
+      <li class="notif-card" [class.unread]="!notif.read">
+
+        <!-- Icône de statut -->
+        <div class="notif-icon">
+          {{ notif.read ? '📩' : '🔔' }}
+        </div>
+
+        <!-- Contenu -->
+        <div class="notif-content">
+          <p class="notif-message">{{ notif.message }}</p>
+          <span class="notif-date">{{ notif.date }}</span>
+        </div>
+
+        <!-- Actions -->
+        <div class="notif-actions">
+          @if (!notif.read) {
+            <button class="btn-action btn-read" (click)="markAsRead(notif)" title="Marquer comme lu">
+              ✓
+            </button>
+          }
+          <button class="btn-action btn-delete" (click)="deleteNotification(notif.id)" title="Supprimer">
+            ✕
+          </button>
+        </div>
+
+      </li>
+    }
+
+    <!-- État vide -->
+    @if (notifications.length === 0) {
+      <li class="empty-state">
+        <span class="empty-icon">🎉</span>
+        <p>Tout est à jour !</p>
+        <span class="empty-sub">Vous n'avez aucune notification.</span>
+      </li>
+    }
+  </ul>
+
+</div>

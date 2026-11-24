@@ -1,0 +1,188 @@
+/* ====== Conteneur principal ====== */
+.notif-container {
+  width: 100%;
+  max-width: 450px;
+  margin: 40px auto;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(30, 60, 114, 0.08);
+  overflow: hidden;
+  border-top: 4px solid #f59e0b; /* Rappel orange/notifications */
+}
+
+/* ====== En-tête ====== */
+.notif-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 25px;
+  border-bottom: 1px solid #f4f6fb;
+  background: #f8fafc;
+}
+
+.notif-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1e3c72;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.notif-badge {
+  background: #fef3c7;
+  color: #d97706;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 50px;
+  border: 1px solid #fde68a;
+}
+
+/* ====== Liste ====== */
+.notif-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.notif-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 18px 25px;
+  border-bottom: 1px solid #f4f6fb;
+  transition: background 0.2s ease;
+}
+
+.notif-card:hover {
+  background: #f8fafc;
+}
+
+.notif-card:last-child {
+  border-bottom: none;
+}
+
+/* Style spécifique pour les non-lues */
+.notif-card.unread {
+  background: #fffbeb;
+  border-left: 3px solid #f59e0b;
+}
+
+.notif-card.unread:hover {
+  background: #fef3c7;
+}
+
+/* ====== Icône ====== */
+.notif-icon {
+  font-size: 1.4rem;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #f4f6fb;
+  flex-shrink: 0;
+}
+
+.notif-card.unread .notif-icon {
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.2);
+}
+
+/* ====== Contenu ====== */
+.notif-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.notif-message {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #374151;
+  line-height: 1.4;
+}
+
+.notif-card.unread .notif-message {
+  font-weight: 600;
+  color: #1e3c72;
+}
+
+.notif-date {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+/* ====== Actions ====== */
+.notif-actions {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.btn-action {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+  background: transparent;
+  color: #9ca3af;
+}
+
+/* Bouton Marquer comme lu */
+.btn-read:hover {
+  background: #d1fae5;
+  color: #059669;
+}
+
+/* Bouton Supprimer */
+.btn-delete:hover {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* ====== État vide ====== */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #9ca3af;
+}
+
+.empty-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  margin: 0 0 5px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.empty-sub {
+  font-size: 0.85rem;
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 576px) {
+  .notif-container {
+    margin: 20px 10px;
+    border-radius: 12px;
+  }
+  .notif-header, .notif-card {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}

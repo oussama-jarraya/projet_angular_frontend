@@ -1,0 +1,44 @@
+<div class="friends-container">
+
+  <div class="friends-header">
+    <h2 class="friends-title">Mes amis</h2>
+    <span class="friends-badge">{{ friends.length }} contacts</span>
+  </div>
+
+  <ul class="friends-list">
+    @for (friend of friends; track friend.id) {
+      <li class="friend-card">
+
+        <!-- Avatar avec indicateur de statut -->
+        <div class="friend-avatar-wrapper">
+          <img [src]="friend.picture" [alt]="friend.name" class="friend-avatar">
+          <span
+            class="status-dot"
+            [class.online]="friend.status === 'Online'"
+            [class.offline]="friend.status === 'Offline'"
+            [title]="friend.status"
+          ></span>
+        </div>
+
+        <!-- Infos de l'ami -->
+        <div class="friend-info">
+          <h3 class="friend-name">{{ friend.name }}</h3>
+          <span
+            class="friend-status-text"
+            [class.text-online]="friend.status === 'Online'"
+            [class.text-offline]="friend.status === 'Offline'"
+          >
+            {{ friend.status === 'Online' ? 'En ligne' : 'Hors ligne' }}
+          </span>
+        </div>
+
+        <!-- Bouton d'action (Message) -->
+        <button class="btn-message" title="Envoyer un message">
+          💬
+        </button>
+
+      </li>
+    }
+  </ul>
+
+</div>

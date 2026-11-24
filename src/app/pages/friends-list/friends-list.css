@@ -1,0 +1,153 @@
+/* ====== Conteneur principal ====== */
+.friends-container {
+  width: 100%;
+  max-width: 420px;
+  margin: 40px auto;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(30, 60, 114, 0.08);
+  overflow: hidden;
+  border-top: 4px solid #6a11cb; /* Rappel de la bannière de profil */
+}
+
+/* ====== En-tête ====== */
+.friends-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 25px;
+  border-bottom: 1px solid #f4f6fb;
+  background: #f8fafc;
+}
+
+.friends-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1e3c72;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.friends-badge {
+  background: #eef2ff;
+  color: #2a5298;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 50px;
+}
+
+/* ====== Liste ====== */
+.friends-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.friend-card {
+  display: flex;
+  align-items: center;
+  padding: 15px 25px;
+  border-bottom: 1px solid #f4f6fb;
+  transition: background 0.2s ease;
+}
+
+.friend-card:hover {
+  background: #f8fafc;
+}
+
+.friend-card:last-child {
+  border-bottom: none;
+}
+
+/* ====== Avatar + Statut ====== */
+.friend-avatar-wrapper {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  margin-right: 15px;
+}
+
+.friend-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #f4f6fb;
+  transition: transform 0.2s ease;
+}
+
+.friend-card:hover .friend-avatar {
+  transform: scale(1.05);
+}
+
+/* Point de statut */
+.status-dot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.status-dot.online {
+  background-color: #10b981; /* Vert */
+}
+
+.status-dot.offline {
+  background-color: #9ca3af; /* Gris */
+}
+
+/* ====== Infos ====== */
+.friend-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.friend-name {
+  margin: 0 0 2px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e3c72;
+}
+
+.friend-status-text {
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.text-online {
+  color: #10b981;
+}
+
+.text-offline {
+  color: #9ca3af;
+}
+
+/* ====== Bouton Message ====== */
+.btn-message {
+  background: #f4f6fb;
+  border: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #2a5298;
+}
+
+.btn-message:hover {
+  background: #2a5298;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(42, 82, 152, 0.3);
+}
