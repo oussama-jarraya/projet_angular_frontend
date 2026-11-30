@@ -1,54 +1,69 @@
-<nav
-  class="navbar navbar-expand-lg navbar-custom"
-  [class.scrolled]="isScrolled()"
->
+<nav class="navbar navbar-expand-lg navbar-custom" [class.scrolled]="isScrolled">
   <div class="container-fluid">
-    <!-- Logo / Marque -->
-    <a class="navbar-brand" routerLink="/" (click)="closeMenu()">
-      ✦ MonSite
+
+    <!-- Logo -->
+    <a class="navbar-brand" routerLink="/home">
+      🎛️ Mon App
     </a>
 
-    <!-- Bouton hamburger -->
+    <!-- Bouton Hamburger -->
     <button
       class="navbar-toggler"
       type="button"
-      (click)="toggleMenu()"
-      [attr.aria-expanded]="isMenuOpen()"
-      aria-controls="navbarNav"
-      aria-label="Basculer la navigation"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarContent"
+      aria-controls="navbarContent"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
     >
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <!-- Menu -->
-    <div
-      class="collapse navbar-collapse"
-      id="navbarNav"
-      [class.show]="isMenuOpen()"
-    >
+    <div class="collapse navbar-collapse" id="navbarContent">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        <li class="nav-item" *ngFor="let link of navLinks">
+
+        <li class="nav-item">
           <a
             class="nav-link"
-            [routerLink]="link.path"
+            routerLink="/home"
             routerLinkActive="active"
-            [routerLinkActiveOptions]="{ exact: link.path === '/' }"
-            (click)="closeMenu()"
+            [routerLinkActiveOptions]="{ exact: true }"
           >
-            {{ link.label }}
+            🏠 Home
           </a>
         </li>
+
         <li class="nav-item">
-          <a class="nav-link disabled" aria-disabled="true">Bientôt</a>
+          <a class="nav-link" routerLink="/list_conf" routerLinkActive="active">
+            📋 Liste Conf
+          </a>
         </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/user-profile" routerLinkActive="active">
+            👤 Profil
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/notifications" routerLinkActive="active">
+            🔔 Notifications
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/friends-list" routerLinkActive="active">
+            👥 Amis
+          </a>
+        </li>
+
       </ul>
 
-      <!-- Bouton d'action -->
-      <div class="d-flex">
-        <a routerLink="/start" class="btn btn-cta" (click)="closeMenu()">
-          Commencer
-        </a>
-      </div>
+      <!-- Bouton -->
+      <button class="btn btn-cta" routerLink="/user-profile">
+        Mon compte
+      </button>
     </div>
   </div>
 </nav>

@@ -42,6 +42,7 @@
   border-radius: 8px;
   position: relative;
   transition: all 0.3s ease;
+  cursor: pointer;
 }
 
 /* Soulignement animé */
