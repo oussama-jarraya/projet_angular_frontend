@@ -1,16 +1,49 @@
-/* ====== Conteneur ====== */
+/* ============================================================
+   THEME VARIABLES
+   ============================================================ */
 :host {
+  --c-primary: #1e3c72;
+  --c-primary-light: #2a5298;
+  --c-accent-start: #ffd369;
+  --c-accent-end: #ff9a3c;
+  --c-bg: #f4f6fb;
+  --c-surface: #ffffff;
+  --c-text: #1f2937;
+  --c-text-muted: #6b7280;
+  --c-border: #e5e7eb;
+  --c-success: #10b981;
+  --c-warning: #f59e0b;
+  --c-danger: #ef4444;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 8px rgba(30, 60, 114, 0.06);
+  --shadow-md: 0 8px 24px rgba(30, 60, 114, 0.10);
+  --shadow-lg: 0 18px 40px rgba(30, 60, 114, 0.18);
+
+  --transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+
   display: block;
   padding: 2.5rem 1.5rem 4rem;
-  background: #f4f6fb;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(42, 82, 152, 0.08), transparent 60%),
+    radial-gradient(900px 400px at 100% 0%, rgba(255, 154, 60, 0.08), transparent 60%),
+    var(--c-bg);
   min-height: calc(100vh - 160px);
   overflow-x: hidden;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--c-text);
 }
 
-/* ====== Barre de recherche ====== */
+/* ============================================================
+   SEARCH BAR
+   ============================================================ */
 .search-bar {
-  max-width: 520px;
-  margin: 0 auto 2rem;
+  max-width: 560px;
+  margin: 0 auto 2.25rem;
   position: relative;
   display: flex;
   align-items: center;
@@ -18,66 +51,85 @@
 
 .search-icon {
   position: absolute;
-  left: 1rem;
-  font-size: 1.1rem;
-  opacity: 0.6;
+  left: 1.1rem;
+  font-size: 1.05rem;
+  opacity: 0.55;
   pointer-events: none;
+  transition: opacity var(--transition);
 }
 
 .search-input {
   width: 100%;
-  padding: 0.85rem 1rem 0.85rem 2.8rem;
-  border: 2px solid #e2e8f0;
-  border-radius: 50px;
+  padding: 0.9rem 1.1rem 0.9rem 2.9rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
   font-size: 0.95rem;
-  background: #fff;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  background: var(--c-surface);
+  color: var(--c-text);
+  transition: all var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+.search-input::placeholder {
+  color: #9ca3af;
+}
+
+.search-input:hover {
+  box-shadow: var(--shadow-md);
 }
 
 .search-input:focus {
   outline: none;
-  border-color: #2a5298;
-  box-shadow: 0 0 0 4px rgba(42, 82, 152, 0.15);
+  border-color: var(--c-primary-light);
+  box-shadow: 0 0 0 4px rgba(42, 82, 152, 0.15), var(--shadow-md);
 }
 
-/* ====== En-tête ====== */
+.search-bar:focus-within .search-icon {
+  opacity: 1;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
 .list-conf-header {
   text-align: center;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.75rem;
 }
 
 .list-conf-title {
-  font-size: 2rem;
-  font-weight: 700;
-  color: #1e3c72;
-  margin-bottom: 0.5rem;
-  letter-spacing: 0.5px;
+  font-size: clamp(1.6rem, 2.4vw, 2.15rem);
+  font-weight: 800;
+  color: var(--c-primary);
+  margin-bottom: 0.6rem;
+  letter-spacing: -0.3px;
   position: relative;
   display: inline-block;
-  padding-bottom: 0.5rem;
+  padding-bottom: 0.6rem;
 }
 
-/* Soulignement doré cohérent avec le footer */
 .list-conf-title::after {
   content: "";
   position: absolute;
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 60px;
-  height: 3px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, #ffd369, #ff9a3c);
+  width: 64px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--c-accent-start), var(--c-accent-end));
+  box-shadow: 0 2px 10px rgba(255, 154, 60, 0.45);
 }
 
 .list-conf-subtitle {
-  color: #6b7280;
-  font-size: 1rem;
-  margin-top: 0.5rem;
+  color: var(--c-text-muted);
+  font-size: 0.98rem;
+  margin-top: 0.6rem;
+  line-height: 1.5;
 }
 
-/* ====== Grille ====== */
+/* ============================================================
+   GRID
+   ============================================================ */
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -86,88 +138,119 @@
   margin: 0 auto;
 }
 
-/* ====== Card ====== */
+/* ============================================================
+   CARD
+   ============================================================ */
 .conf-card {
-  background: #fff;
-  border-radius: 18px;
+  position: relative;
+  background: var(--c-surface);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 6px 18px rgba(30, 60, 114, 0.08);
-  border-top: 4px solid transparent;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(229, 231, 235, 0.7);
+  transition: transform var(--transition), box-shadow var(--transition),
+  border-color var(--transition);
+  animation: card-fade-in 0.5s ease both;
+}
+
+.conf-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--c-accent-start), var(--c-accent-end));
+  opacity: 0;
+  transition: opacity var(--transition);
 }
 
 .conf-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 14px 32px rgba(30, 60, 114, 0.18);
-  border-top-color: #ffd369;
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(255, 211, 105, 0.6);
 }
 
-/* ====== Image ====== */
+.conf-card:hover::before {
+  opacity: 1;
+}
+
+@keyframes card-fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   IMAGE
+   ============================================================ */
 .conf-card-img-wrapper {
   position: relative;
-  height: 170px;
-  background: linear-gradient(135deg, #eef2ff, #f4f6fb);
+  height: 180px;
+  background:
+    radial-gradient(120% 120% at 50% 0%, #eef2ff 0%, #f4f6fb 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
+  padding: 1.25rem;
+  overflow: hidden;
 }
 
 .conf-card-img {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  transition: transform 0.3s ease;
+  transition: transform var(--transition);
 }
 
 .conf-card:hover .conf-card-img {
-  transform: scale(1.05);
+  transform: scale(1.06) rotate(-1deg);
 }
 
-/* Badge */
+/* BADGE */
 .conf-badge {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  padding: 0.3rem 0.75rem;
-  border-radius: 50px;
-  font-size: 0.72rem;
+  top: 14px;
+  right: 14px;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  background: linear-gradient(135deg, #ffd369, #ff9a3c);
-  color: #1e3c72;
-  box-shadow: 0 4px 12px rgba(255, 154, 60, 0.4);
+  letter-spacing: 0.6px;
+  background: linear-gradient(135deg, var(--c-accent-start), var(--c-accent-end));
+  color: var(--c-primary);
+  box-shadow: 0 6px 16px rgba(255, 154, 60, 0.45);
 }
 
 .conf-badge.badge-full {
   background: linear-gradient(135deg, #f87171, #dc2626);
   color: #fff;
-  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.45);
 }
 
-/* ====== Corps ====== */
+/* ============================================================
+   BODY
+   ============================================================ */
 .conf-card-body {
-  padding: 1.25rem 1.35rem;
+  padding: 1.35rem 1.45rem;
   flex: 1;
   display: flex;
   flex-direction: column;
 }
 
 .conf-card-title {
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   font-weight: 700;
-  color: #1e3c72;
-  margin-bottom: 0.5rem;
-  line-height: 1.3;
+  color: var(--c-primary);
+  margin-bottom: 0.55rem;
+  line-height: 1.35;
+  letter-spacing: -0.2px;
 }
 
 .conf-card-desc {
   font-size: 0.88rem;
-  color: #6b7280;
-  line-height: 1.55;
+  color: var(--c-text-muted);
+  line-height: 1.6;
   margin-bottom: 1rem;
   flex: 1;
   display: -webkit-box;
@@ -176,104 +259,147 @@
   overflow: hidden;
 }
 
-/* ====== Métadonnées ====== */
+/* ============================================================
+   META
+   ============================================================ */
 .conf-card-meta {
   list-style: none;
   padding: 0;
-  margin: 0 0 0.9rem;
+  margin: 0 0 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.5rem;
 }
 
 .conf-card-meta li {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.85rem;
+  gap: 0.55rem;
+  font-size: 0.84rem;
   color: #4b5563;
 }
 
 .meta-icon {
   font-size: 1rem;
+  flex-shrink: 0;
+  opacity: 0.85;
 }
 
-/* ====== Barre de progression ====== */
+/* ============================================================
+   PROGRESS
+   ============================================================ */
 .conf-progress {
   height: 8px;
   background: #eef2ff;
-  border-radius: 50px;
+  border-radius: var(--radius-pill);
   overflow: hidden;
-  margin-top: 0.35rem;
+  margin-top: 0.4rem;
+  box-shadow: inset 0 1px 2px rgba(30, 60, 114, 0.08);
 }
 
 .conf-progress-bar {
   height: 100%;
-  background: linear-gradient(90deg, #2a5298, #6a11cb);
-  border-radius: 50px;
-  transition: width 0.4s ease;
+  background: linear-gradient(90deg, var(--c-primary-light), #6a11cb);
+  border-radius: var(--radius-pill);
+  transition: width 0.5s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.conf-progress-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  animation: shimmer 1.8s infinite;
+}
+
+@keyframes shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
 }
 
 .conf-progress-bar.progress-full {
-  background: linear-gradient(90deg, #ef4444, #dc2626);
+  background: linear-gradient(90deg, #f87171, #dc2626);
 }
 
-/* ====== Pied de card ====== */
+.conf-progress-bar.progress-full::after {
+  animation: none;
+}
+
+/* ============================================================
+   FOOTER / BOUTONS
+   ============================================================ */
 .conf-card-footer {
-  padding: 0 1.35rem 1.35rem;
+  padding: 0 1.45rem 1.45rem;
+  display: flex;
+  gap: 0.65rem;
+  align-items: stretch;
 }
 
-/* ====== Bouton — base commune ====== */
+/* Le bouton Participer prend tout l'espace disponible */
+.conf-card-footer .btn-participate {
+  flex: 1 1 auto;
+  width: auto;
+}
+
 .btn-participate {
-  width: 100%;
-  padding: 0.7rem 1rem;
+  padding: 0.78rem 1rem;
   border: none;
-  border-radius: 50px;
-  font-weight: 600;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
   font-size: 0.9rem;
   letter-spacing: 0.3px;
   cursor: pointer;
   color: #fff;
-  transition: all 0.3s ease;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
 }
 
-/* 🟢 Vert — places disponibles (>= 10) */
+.btn-participate:focus-visible {
+  outline: 3px solid rgba(42, 82, 152, 0.4);
+  outline-offset: 2px;
+}
+
 .btn-participate.btn-available {
   background: linear-gradient(135deg, #34d399, #059669);
-  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35);
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
 }
 
-/* 🟠 Orange — moins de 10 places restantes */
 .btn-participate.btn-warning {
   background: linear-gradient(135deg, #fbbf24, #f97316);
   color: #1e3c72;
-  box-shadow: 0 4px 15px rgba(249, 115, 22, 0.4);
+  box-shadow: 0 6px 18px rgba(249, 115, 22, 0.4);
 }
 
-/* 🔴 Rouge — plus aucune place */
 .btn-participate.btn-full,
 .btn-participate:disabled {
   background: linear-gradient(135deg, #f87171, #dc2626);
   color: #fff;
-  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.35);
 }
 
-/* Hover (uniquement si actif) */
 .btn-participate:hover:not(:disabled) {
   transform: translateY(-2px);
-  filter: brightness(1.08);
+  filter: brightness(1.07);
 }
 
 .btn-participate.btn-available:hover:not(:disabled) {
-  box-shadow: 0 8px 22px rgba(16, 185, 129, 0.55);
+  box-shadow: 0 10px 26px rgba(16, 185, 129, 0.55);
 }
 
 .btn-participate.btn-warning:hover:not(:disabled) {
-  box-shadow: 0 8px 22px rgba(249, 115, 22, 0.55);
+  box-shadow: 0 10px 26px rgba(249, 115, 22, 0.55);
 }
 
 .btn-participate:active:not(:disabled) {
-  transform: translateY(0);
+  transform: translateY(0) scale(0.98);
 }
 
 .btn-participate:disabled {
@@ -281,15 +407,61 @@
   opacity: 0.9;
 }
 
-/* ====== Message vide ====== */
+/* ===== NOUVEAU : Bouton Voir détails ===== */
+.btn-details {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.78rem 1rem;
+  border: 2px solid #e2e8f0; /* Bordure discrète */
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--c-text-muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+/* Effet au survol du bouton Voir détails */
+.btn-details:hover {
+  background: #f8fafc;
+  border-color: var(--c-primary-light);
+  color: var(--c-primary-light);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(42, 82, 152, 0.1);
+}
+
+.btn-details:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-details:focus-visible {
+  outline: 3px solid rgba(42, 82, 152, 0.4);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
 .empty-msg {
+  grid-column: 1 / -1;
   text-align: center;
   color: #9ca3af;
   font-size: 1rem;
   margin-top: 3rem;
+  padding: 2.5rem 1rem;
+  border: 2px dashed var(--c-border);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.6);
 }
 
-/* ====== Responsive ====== */
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
 @media (min-width: 577px) and (max-width: 900px) {
   .cards-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -299,5 +471,61 @@
 @media (max-width: 576px) {
   :host { padding: 1.5rem 1rem 2.5rem; }
   .list-conf-title { font-size: 1.5rem; }
-  .cards-grid { grid-template-columns: 1fr; }
+  .cards-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+  .conf-card-img-wrapper { height: 160px; }
+
+  /* Sur mobile : on empile les boutons */
+  .conf-card-footer {
+    flex-direction: column-reverse; /* Participer passe en bas (plus proche du pouce) */
+    gap: 0.55rem;
+  }
+
+  .conf-card-footer .btn-participate,
+  .conf-card-footer .btn-details {
+    width: 100%;
+  }
+}
+
+/* ============================================================
+   DARK MODE (auto)
+   ============================================================ */
+@media (prefers-color-scheme: dark) {
+  :host {
+    --c-bg: #0f172a;
+    --c-surface: #1e293b;
+    --c-text: #e2e8f0;
+    --c-text-muted: #94a3b8;
+    --c-border: #334155;
+    background:
+      radial-gradient(1200px 500px at 10% -10%, rgba(42, 82, 152, 0.25), transparent 60%),
+      radial-gradient(900px 400px at 100% 0%, rgba(255, 154, 60, 0.12), transparent 60%),
+      var(--c-bg);
+  }
+  .conf-card-title { color: #93c5fd; }
+  .conf-card-meta li { color: #cbd5e1; }
+  .search-input { background: var(--c-surface); color: var(--c-text); }
+  .conf-card-img-wrapper {
+    background: radial-gradient(120% 120% at 50% 0%, #1e293b 0%, #0f172a 100%);
+  }
+  .empty-msg { background: rgba(30, 41, 59, 0.6); }
+
+  /* Adaptation du bouton détails en mode sombre */
+  .btn-details {
+    border-color: #334155;
+    color: #cbd5e1;
+  }
+  .btn-details:hover {
+    background: #0f172a;
+    border-color: #93c5fd;
+    color: #93c5fd;
+    box-shadow: 0 4px 12px rgba(147, 197, 253, 0.1);
+  }
+}
+
+/* Accessibilité : mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
 }

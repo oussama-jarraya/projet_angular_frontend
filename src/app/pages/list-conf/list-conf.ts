@@ -3,8 +3,9 @@ import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ConferenceService } from '../../services/conference-service';
-
+import { RouterLink } from '@angular/router';
 interface Conference {
+  id:number;
   title: string;
   description: string;
   date: string;
@@ -16,7 +17,7 @@ interface Conference {
 @Component({
   selector: 'app-list-conf',
   standalone: true,
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule,RouterLink],
   templateUrl: './list-conf.html',
   styleUrl: './list-conf.css'
 })

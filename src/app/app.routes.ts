@@ -14,8 +14,7 @@ export const routes: Routes = [
   {path:"notifications",component: Notifications},
   {path:"friends-list",component: FriendsList},
   {path:"",redirectTo:"home",pathMatch: "full"},
-  {path:"confernece/:id",component: Detailconfernce},
-
+  {path:"conference/:id",component: Detailconfernce},
   {path:"**",component: Notfound},
 
 
