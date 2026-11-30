@@ -1,0 +1,93 @@
+
+<div class="page-container">
+
+  <a routerLink="/listconf" class="back-link">
+    ← Retour aux conférences
+  </a>
+
+  <div *ngIf="conference; else notFound" class="conference-card">
+
+    <div class="conference-image">
+      <img [src]="conference.picture" [alt]="conference.title">
+    </div>
+
+    <div class="conference-content">
+
+      <span class="badge">Conférence</span>
+
+      <h1>{{ conference.title }}</h1>
+
+      <p class="description">
+        {{ conference.description }}
+      </p>
+
+      <div class="info-section">
+
+        <div class="info-item">
+          <span class="info-icon">📅</span>
+          <div>
+            <h3>Date</h3>
+            <p>{{ conference.date }}</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="info-icon">👥</span>
+          <div>
+            <h3>Places disponibles</h3>
+            <p>{{ conference.nbrMax - conference.nbrReservation }}</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="info-icon">🎟️</span>
+          <div>
+            <h3>Réservations</h3>
+            <p>
+              {{ conference.nbrReservation }} / {{ conference.nbrMax }}
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="reservation-section">
+
+        <div class="reservation-header">
+          <span>État des réservations</span>
+          <strong>
+            {{ (conference.nbrReservation / conference.nbrMax * 100) | number:'1.0-0' }}%
+          </strong>
+        </div>
+
+        <div class="progress-bar">
+          <div
+            class="progress-fill"
+            [style.width.%]="conference.nbrReservation / conference.nbrMax * 100">
+          </div>
+        </div>
+
+        <p *ngIf="conference.nbrReservation < conference.nbrMax"
+           class="available">
+          ✓ Des places sont encore disponibles !
+        </p>
+
+        <p *ngIf="conference.nbrReservation >= conference.nbrMax"
+           class="full">
+          ✕ Cette conférence est complète.
+        </p>
+
+      </div>
+
+    </div>
+  </div>
+
+  <ng-template #notFound>
+    <div class="not-found">
+      <h2>Conférence introuvable !</h2>
+      <p>Cette conférence n'existe pas ou n'est plus disponible.</p>
+      <a routerLink="/listconf">Retour à la liste</a>
+    </div>
+  </ng-template>
+
+</div>
